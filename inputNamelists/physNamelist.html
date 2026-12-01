@@ -257,6 +257,54 @@ i.e. <span class="math notranslate nohighlight">\(f(r)=\tilde{\rho}(r)\tilde{T}\
 <li><p><strong>penaltyFac</strong> (default <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/penaltyfac" title="f/physical_parameters/penaltyfac"><code class="xref f f-var docutils literal notranslate"><span class="pre">penaltyFac=1.0</span></code></a>) is a real. This is coefficient <span class="math notranslate nohighlight">\(\tau_p\)</span> used for the penalisation of the velocity field in the solid phase. The smaller the coefficient, the stronger the penalisation. Since this is a nonlinear term, it is handled explicitly and the time step size should be decreased with the square of <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/penaltyfac" title="f/physical_parameters/penaltyfac"><code class="xref f f-var docutils literal notranslate"><span class="pre">penaltyfac</span></code></a>.</p></li>
 </ul>
 </section>
+<section id="stably-stratified-layer">
+<h2>Stably-stratified layer<a class="headerlink" href="#stably-stratified-layer" title="Link to this heading">¶</a></h2>
+<p>A stably-stratified layer can be defined by imposing a reference background entropy (or temperature) gradient using the variable <code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad</span></code> and then specifying several properties of the stable layer (amplitude, location, stiffness, thickness).</p>
+<ul>
+<li><p><strong>nVarEntropyGrad</strong> (default <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/nvarentropygrad" title="f/physical_parameters/nvarentropygrad"><code class="xref f f-var docutils literal notranslate"><span class="pre">nVarEntropyGrad=0</span></code></a>) is a integer. This is used to define a stably-stratified layer enforced by a background entropy/temperature gradient. Default value of zero means that there is no stably-stratified layer.</p>
+<table class="docutils align-default">
+<tbody>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=0</span></code></p></td>
+<td><p>Not defined</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=1</span></code></p></td>
+<td><p>Constant up to <code class="docutils literal notranslate"><span class="pre">rStrat</span></code>, constant beyond, tanh profile
+smoothing the interface</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=2</span></code></p></td>
+<td><p>Constant up to <code class="docutils literal notranslate"><span class="pre">rStrat</span></code>, linear beyond</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=3</span></code></p></td>
+<td><p>Sandwiched stably-stratified layer from <code class="docutils literal notranslate"><span class="pre">rStrat</span></code> to
+<code class="docutils literal notranslate"><span class="pre">rStrat+thickStrat</span></code>. Transitions defined by tanh
+profiles.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=4</span></code></p></td>
+<td><p>Constant volumetric heat sources up to <code class="docutils literal notranslate"><span class="pre">rStrat</span></code>,
+constant beyond. The transition is handled with a tanh
+function.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=5</span></code></p></td>
+<td><p>Uniform volumetric heat source without stratification</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=6</span></code></p></td>
+<td><p>Uniform volumetric heat source up to <code class="docutils literal notranslate"><span class="pre">rStrat</span></code>, linear
+stratification beyond.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nVarEntropyGrad=7</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(N\)</span> stratified layers, defined by arrays.</p></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<ul class="simple" id="varampstrat">
+<li><p><strong>ampStrat</strong> (default <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/ampstrat" title="f/physical_parameters/ampstrat"><code class="xref f f-var docutils literal notranslate"><span class="pre">ampStrat=10</span></code></a>) is a real or a list of reals. This is used to specify the maximum amplitude of the stratification.</p></li>
+<li><p><strong>rStrat</strong> (default <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/rstrat" title="f/physical_parameters/rstrat"><code class="xref f f-var docutils literal notranslate"><span class="pre">rStrat=1.3</span></code></a>) is a real or a list of reals. This is the bottom radius of the stably stratified layer.</p></li>
+<li><p><strong>thickStrat</strong> (default <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/thickstrat" title="f/physical_parameters/thickstrat"><code class="xref f f-var docutils literal notranslate"><span class="pre">thickStrat:0.1</span></code></a>) is a real or a list of reals. This is a measure of the thickness of the stably-stratified layer.</p></li>
+<li><p><strong>slopeStrat</strong> (default <a class="reference internal" href="../apiFortran/baseModules.html#f/physical_parameters/slopestrat" title="f/physical_parameters/slopestrat"><code class="xref f f-var docutils literal notranslate"><span class="pre">slopeStrat=20</span></code></a>) is a real or a list of reals.This is a measure of the stiffness of the stably-stratified layer.</p></li>
+</ul>
+</section>
 <section id="transport-properties">
 <h2>Transport properties<a class="headerlink" href="#transport-properties" title="Link to this heading">¶</a></h2>
 <ul class="simple">
@@ -672,6 +720,7 @@ outer boundary.</p></td>
 <li><a class="reference internal" href="#gravity">Gravity</a></li>
 <li><a class="reference internal" href="#centrifugal-acceleration">Centrifugal acceleration</a></li>
 <li><a class="reference internal" href="#phase-field">Phase field</a></li>
+<li><a class="reference internal" href="#stably-stratified-layer">Stably-stratified layer</a></li>
 <li><a class="reference internal" href="#transport-properties">Transport properties</a><ul>
 <li><a class="reference internal" href="#electrical-conductivity">Electrical conductivity</a></li>
 <li><a class="reference internal" href="#thermal-diffusivity">Thermal diffusivity</a></li>
